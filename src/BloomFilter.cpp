@@ -1,4 +1,5 @@
 #include "BloomFilter.h"
+#include <iostream>
 
 int BloomFilter::computeHash(int key, int i) {
   if (i == HASH_1)
@@ -22,9 +23,19 @@ void BloomFilter::setElement(int i) {
 
 void BloomFilter::load(string tableName) {
   string fileName = "./" + tableName + "/bloomfilter.bin";
-  ifstream is("ciphertext", ios::in);
-  this->bitVector = vector<uint8_t>(istream_iterator<long long int>(is),
-                                    istream_iterator<long long int>());
+  ifstream inFile(fileName, ios::in);
+  if (!inFile.is_open()) {
+    cerr << "Error opening file" << fileName << endl;
+    return;
+  }
+  // Get the size of the file
+  inFile.seekg(0, std::ios::end);
+  std::streampos fileSize = inFile.tellg();
+  inFile.seekg(0, std::ios::beg);
+  this->bitVector = vector<uint8_t>(fileSize);
+
+  inFile.read(reinterpret_cast<char *>(&(this->bitVector[0])), fileSize);
+  inFile.close();
 }
 
 BloomFilter::BloomFilter(string tableName) { load(tableName); }
@@ -44,7 +55,12 @@ bool BloomFilter::contains(int key) {
 
 void BloomFilter::dump(string tableName) {
   string fileName = "./" + tableName + "/bloomfilter.bin";
-  ofstream os(fileName, ios::out);
-  copy(begin(this->bitVector), end(this->bitVector),
-       ostream_iterator<uint8_t>(os));
+  ofstream outFile(fileName, ios::out);
+  if (!outFile.is_open()) {
+    cerr << "Error opening file" << fileName << endl;
+    return;
+  }
+  outFile.write(reinterpret_cast<const char *>(&(this->bitVector[0])),
+                this->bitVector.size() * sizeof(uint8_t));
+  outFile.close();
 }
