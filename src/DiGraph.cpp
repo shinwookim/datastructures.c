@@ -25,9 +25,9 @@ void DiGraph::removeNode(int V) {
 
 void DiGraph::addEdge(int VFrom, int VTo) {
   if (!this->hasNode(VFrom))
-    throw "Source node does not exist";
+    throw "ADD_EDGE = Source node does not exist";
   else if (!this->hasNode(VTo))
-    throw "Destination node does not exist";
+    throw "ADD_EDGE = Destination node does not exist";
   else {
     if (std::find(this->adj[VFrom].begin(), this->adj[VFrom].end(), VTo) !=
         this->adj[VFrom].end())
@@ -38,9 +38,9 @@ void DiGraph::addEdge(int VFrom, int VTo) {
 
 void DiGraph::removeEdge(int VFrom, int VTo) {
   if (!this->hasNode(VFrom))
-    throw "Source node does not exist";
+    throw "REMOVE_EDGE = Source node does not exist";
   else if (!this->hasNode(VTo))
-    throw "Destination node does not exist";
+    throw "REMOVE_EDGE = Destination node does not exist";
   else {
     auto it = std::find(this->adj[VFrom].begin(), this->adj[VFrom].end(), VTo);
     if (it == this->adj[VFrom].end())

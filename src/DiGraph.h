@@ -1,5 +1,5 @@
-#ifndef DIGRAPH_DIGRAPH_H
-#define DIGRAPH_DIGRAPH_H
+#ifndef DIGRAPH_H
+#define DIGRAPH_H
 
 #include <list>
 #include <map>
@@ -13,7 +13,7 @@ typedef struct {
 class DiGraph {
 private:
   int V;                               // Number of vertices
-  std::map<int, std::vector<int>> adj; // Adjacency list
+  std::map<int, std::vector<int> > adj; // Adjacency list
 
   // helper function for findCycles
   bool DFSForCycle(int V, std::vector<bool> &visited,
@@ -29,4 +29,4 @@ public:
   void removeNode(int V);
 };
 
-#endif // DIGRAPH_DIGRAPH_H
+#endif // DIGRAPH_H
